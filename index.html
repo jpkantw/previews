@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>專家來帶路｜暖心推薦</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;600;700&family=Noto+Sans+TC:wght@400;600; 700&display=swap" rel="stylesheet">
+
+
+<style>
+:root {
+    --watercolor-color: rgba(226, 214, 131, 0.2); 
+}
+
+/* =========================
+   基礎設定 Base
+========================= */
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: "Open Sans", 'Noto Sans TC', sans-serif;
+
+  /* 中文保持緊湊 */
+  letter-spacing: 0;
+
+  /* 英文單詞間距 */
+  word-spacing: 0.05em;
+
+  /* 單色顆粒材質背景 */
+  background-color: #fafafa;
+
+  /* 顆粒效果 */
+  background-image:
+    repeating-radial-gradient(
+      circle,
+      var(--watercolor-color) 0px,
+      var(--watercolor-color) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-radial-gradient(
+      circle,
+      var(--watercolor-color) 0px,
+      var(--watercolor-color) 0.5px,
+      transparent 0.5px,
+      transparent 3px
+    );
+
+  /* 顆粒密度 */
+  background-size: 50px 50px, 30px 30px;
+
+  /* 背景固定 */
+  background-attachment: fixed;
+}
+
+
+/* =========================
+   標題 Typography
+========================= */
+h1, h2, h3 {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.5em;
+}
+
+/* 段落間距 */
+p {
+  margin-bottom: 1.2em;
+}
+
+
+/* =========================
+   中英混排優化
+========================= */
+
+/* 避免連字影響中英混排 */
+body * {
+  font-feature-settings: "liga" 0;
+}
+
+/* 英文字體 Unicode 範圍 */
+@font-face {
+  font-family: 'Inter';
+  unicode-range: U+0000-007F; /* 基本拉丁字母 */
+}
+
+/* 控制內容最大寬度 */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 所有區塊 */
+.section{
+  padding-top: 100px;
+  padding-bottom: 50px;
+  padding-left: 8%;
+  padding-right: 8%;
+  border-bottom: 1px solid #E3E1DC;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section:last-child{
+  border-bottom:none;
+}
+
+.section-title{
+  text-align:center;
+  font-size:34px;
+  letter-spacing:3px;
+  color:#998a73;
+}
+
+/* ====== 專家區 ====== */
+
+.top{
+    /* 設置背景圖片 */
+    background-image: url("image/bg-banner.png"); 
+    
+    /* 背景設置其他屬性 */
+    background-size: cover;      /* 讓圖片覆蓋整個元素 */
+    background-position: center; /* 讓圖片置中 */
+    background-repeat: no-repeat; /* 不重複平鋪 */
+
+    padding:30px 0 45px;
+
+}
+
+.section-top-title{
+  text-align:center;
+  font-size:3rem;
+  letter-spacing:2px;
+  margin-bottom:70px;
+  position:relative;
+}
+
+.top-subtitle {
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing:2px;
+  margin-bottom: 50px;
+  color: #fafafa;
+}
+
+/* 漸層文字主體 */
+.gradient-underline{
+  display:inline-block;
+  position:relative;
+
+  background:linear-gradient(
+    90deg,
+    rgb(164, 45, 139),
+    rgb(232, 76, 149),
+    rgb(164, 45, 139)
+  );
+  background-size:200% auto;
+
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+
+  animation:gentleGradient 14s ease-in-out infinite;
+
+  letter-spacing:2px;
+  transition:letter-spacing 1.8s cubic-bezier(.22,.61,.36,1);
+}
+
+/* 滾動後字距展開 */
+.gradient-underline.show{
+  letter-spacing:8px;
+}
+
+/* 底線 */
+.gradient-underline::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:-14px;
+  transform:translateX(-50%);
+  width:0;
+  height:1px;
+  background:#fafafa;
+  opacity:0.8;
+  transition:width 1.6s cubic-bezier(.22,.61,.36,1);
+}
+
+.gradient-underline.show::after{
+  width:60%;
+}
+
+/* 浮現動畫 */
+.fade-right,
+.fade-left,
+.fade-in{
+  opacity:0;
+  transform:translateY(30px);
+  transition:
+    opacity 1.4s ease,
+    transform 1.4s cubic-bezier(.22,.61,.36,1);
+}
+
+.fade-right.show,
+.fade-left.show,
+.fade-in.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes gentleGradient{
+  0%{ background-position:0% center; }
+  50%{ background-position:100% center; }
+  100%{ background-position:0% center; }
+}
+
+
+/* 卡片 */
+
+.expert {
+  position: relative; /* 為了讓偽元素定位 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+
+  background: #f5f5f5;
+
+  padding: 40px;
+  border-radius: 180px 15px 15px 180px;
+
+  gap: 40px;
+
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
+  transition: all 0.25s ease;
+  z-index: 1; /* 確保內容在偽元素上方 */
+}
+
+/* 漸層邊框 */
+.expert::before {
+  content: "";
+  position: absolute;
+  top: -2px;   /* 邊框寬度 */
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 180px 15px 15px 180px; /* 圓角 + 邊框寬度 */
+  background: linear-gradient(45deg, #4f3a93, #de5699);
+  z-index: -1; /* 放到內容下面 */
+}
+
+/* 內部白色背景蓋住中間 */
+.expert::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 180px 15px 15px 180px;
+  background: #fffefc;
+  z-index: -1;
+}
+
+
+/* 左側 */
+.expert-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 160px;
+}
+
+.expert img{
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  /* object-fit: cover; */
+  background: #f5f3f0;
+  margin-bottom: 10px;
+}
+
+.expert-left h3{
+  margin: 0;
+  font-size: .85rem;
+  font-weight: bold;
+  color: #7d7a7e;
+}
+
+
+/* 右側 */
+.expert-right {
+  flex: 1;
+  max-width: 60ch;
+}
+
+.expert-right h3{
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #e17240;
+  letter-spacing: .5px;
+  margin-bottom: 8px;
+}
+
+.expert-right p{
+  margin-bottom: 15px;
+  font-size: .95rem;
+  color: #555;
+  line-height: 1.8;
+}
+
+
+/* == 暖心推薦專區 == */
+
+.container-box{
+  width: 100%;
+  /* background:rgb(245,240,230); */
+  /* padding:30px; */
+  border-radius:8px;
+}
+
+.section-title {
+  display: flex;                /* 使用 Flex 置中 */
+  justify-content: center;      /* 水平置中 */
+  align-items: center;          /* 垂直置中 */
+  
+  font-size: 2.5rem;
+  font-weight: bold;
+  line-height: 1;               /* 避免字體本身的 line-height 影響垂直置中 */
+
+  padding: 30px 20px 20px 35px;
+
+  background: #eeeeee;
+  /* color: #352f2e; */
+  color: #352f2e;
+
+  border: 1px solid #444;
+  border-radius: 5px;
+
+  width: fit-content;           /* 自動依文字寬度調整 */
+  margin: 0 auto 80px auto;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+  position: relative;
+  z-index: 1;
+}
+
+.section-title::before{
+  content:"";
+  position:absolute;
+  top:6px;
+  left:6px;
+  width:100%;
+  height:100%;
+  /* background:#fff162; */
+  background:#fed533;
+  border:1px solid #444;
+  border-radius:5px;
+  z-index:-1;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.section-title::after{
+  content:"";
+  position:absolute;
+  top:12px;
+  left:12px;
+  width:100%;
+  height:100%;
+  background:#d9d9d9;
+  border:1px solid #444;
+  border-radius:5px;
+  z-index:-2;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.06);
+}
+
+.category-title {
+  font-size: 28px;
+  font-weight: bold;
+  /* color: rgb(245, 180, 90); */
+  /* margin-bottom: 20px; */
+  letter-spacing: 2px;
+  width: 100%;
+  text-align: center;
+}
+
+/* ===== 卡片樣式 ===== */
+
+.category-wrapper{
+    display:grid;
+    grid-template-columns: 2fr 1fr;
+    gap:40px;
+    margin-top:40px;
+}
+
+/* ===== 區塊背景 ===== */
+
+.category-block{
+    display:grid;
+    grid-template-rows:auto 1fr;
+    gap:20px;
+
+    /* padding:25px; */
+    border-radius:14px;
+}
+
+/* 讀本區顏色 */
+
+.category-block.left{
+    /* background:#FFF7E9; */
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:auto 1fr;
+    gap:20px;
+}
+
+/* 繪本區顏色 */
+
+.category-block.right{
+    /* background:#F0F8FF; */
+    display:grid;
+    gap:20px;
+}
+
+/* 標題跨欄 */
+
+.category-block.left .category-title{
+    grid-column:1/-1;
+}
+
+/* ===== 標題 ===== */
+
+.category-block.left .category-title{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#EC6D56;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+}
+
+.category-block.right .category-title{
+    font-size:28px;
+    font-weight:800;
+    letter-spacing:1px;
+    color:#59B97F;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* title 色條 */
+
+.category-title::before{
+    content:"";
+    width:6px;
+    height:26px;
+    border-radius:3px;
+    margin-right:10px;
+}
+
+/* 讀本色 */
+
+.category-block.left .category-title::before{
+    background:#EC6D56;
+}
+
+/* 繪本色 */
+
+.category-block.right .category-title::before{
+    background:#59B97F;
+}
+
+/* ===== 卡片 ===== */
+
+.category-card{
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+
+    background:#fff;
+
+    border: 2px solid #2B2B2B;
+    box-shadow: 3px 3px 0 #2B2B2B;
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    text-decoration:none;
+    color:#352f2e;
+    
+    position: relative;
+    transition:
+        border-color .25s cubic-bezier(.25,.8,.25,2),
+        box-shadow .25s cubic-bezier(.25,.8,.25,3);
+}
+
+.category-block.left .category-card{
+    border-color:#595757;
+    box-shadow:3px 3px 0 #EC6D56;
+    
+}
+
+.category-block.right .category-card{
+    border-color:#595757;
+    box-shadow:3px 3px 0 #59B97F;
+}
+
+.category-block.left .category-card:hover{
+    box-shadow:5px 5px 0 #EC6D56;
+}
+
+.category-block.right .category-card:hover{
+    box-shadow:5px 5px 0 #59B97F;
+}
+
+
+
+/* ===== 書本圖片 ===== */
+
+.category-card img{
+
+    width:100%;
+    aspect-ratio:4/3;
+    object-fit:cover;
+
+    border-bottom:2px solid #2B2B2B;
+
+}
+
+/* ===== 文字 ===== */
+
+.category-name{
+
+    padding:18px;
+
+    font-size:18px;
+    font-weight:700;
+
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    transition:all .25s ease;
+}
+
+/* ===== 箭頭動畫 ===== */
+
+.category-name::after{
+    content:"→";
+    transition:transform .25s ease;
+}
+
+.category-card .category-name::after {
+    display: inline-block;
+    margin-left: 3px;
+    transition: transform .25s cubic-bezier(.25,.8,.25,1);
+}
+
+.category-card:hover .category-name::after {
+    transform: translateX(6px);       /* 箭頭滑動 */
+}
+
+/* ====== 書籍 Grid ====== */
+.book-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:50px 40px;
+}
+
+.book-grid a{
+  text-decoration: none;
+  color: inherit;
+} 
+
+.book-card{
+  transition:all .35s ease;
+}
+
+.book-card img{
+  width:100%;
+  /* aspect-ratio: 2 / 3;  書本常見比例 */
+  object-fit:cover;     /* 自動裁切不變形 */
+  display:block;
+  border-radius:2px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.04);
+  margin-top: 5px;
+}
+
+.book-card:hover{
+  transform:translateY(-8px);
+}
+
+.book-title{
+  margin-top:5px;
+  font-size:14px;
+  font-weight: 600;  
+}
+
+.book-intro{
+  margin-top:5px;
+  border-top: 1px solid #db4f11;
+  font-size:16px;
+  font-weight: 700; 
+  color:#db4f11;
+}
+
+.tag{
+  display:inline-block;
+  margin-top:16px;
+  padding:4px 12px;
+  font-size:13px;
+  background:#ECEBE7;
+  color:#7f7483;
+  border-radius:30px;
+}
+
+.color-tag{
+  font-family:Meiryo;  
+  margin-top:16px;
+  padding:4px 12px;
+  font-size:18px;
+  font-weight:bold;
+  text-align:center;
+  background:#2B2B2B;
+  
+}
+
+.color-tag1 { border-top: 1rem solid #E57373; color:#E57373;}  /* 柔紅 */
+.color-tag2 { border-top: 1rem solid #FF8A65; color:#FF8A65;}  /* 橙紅 */
+.color-tag3 { border-top: 1rem solid #FFB74D; color:#FFB74D;}  /* 柔橙 */
+.color-tag4 { border-top: 1rem solid #FFF176; color:#FFF176;}  /* 柔黃 */
+.color-tag5 { border-top: 1rem solid #AED581; color:#AED581;}  /* 黃綠 */
+.color-tag6 { border-top: 1rem solid #81C784; color:#81C784;}  /* 柔綠 */
+.color-tag7 { border-top: 1rem solid #4DB6AC; color:#4DB6AC;}  /* 藍綠 */
+.color-tag8 { border-top: 1rem solid #85c57e; color:#85c57e;}  /* 柔藍 */
+.color-tag9 { border-top: 1rem solid #9575CD; color:#9575CD;}  /* 紫藍 */
+.color-tag10 { border-top: 1rem solid #F06292; color:#F06292;} /* 柔紫 */
+
+.title-tag1 { background:#E57373; padding:10px;}  /* 柔紅 */
+.title-tag2 { background:#FF8A65; padding:10px;}  /* 橙紅 */
+.title-tag3 { background:#FFB74D; padding:10px;}  /* 柔橙 */
+.title-tag4 { background:#FFF176; padding:10px;}  /* 柔黃 */
+.title-tag5 { background:#AED581; padding:10px;}  /* 黃綠 */
+.title-tag6 { background:#81C784; padding:10px;}  /* 柔綠 */
+.title-tag7 { background:#4DB6AC; padding:10px;}  /* 藍綠 */
+.title-tag8 { background:#85c57e; padding:10px;}  /* 柔藍 */
+.title-tag9 { background:#9575CD; padding:10px;}  /* 紫藍 */
+.title-tag10 { background:#F06292; padding:10px;} /* 柔紫 */
+
+/* ====== 按鈕 ====== */
+.btn{
+  font-weight: bold;
+  text-align: center;
+  display:inline-block;
+  margin-top:60px;
+  padding:14px 50px;
+  border: 1px solid #db4f11;
+  background: linear-gradient(90deg, #ff6a00, #db4f11); /* 橫向漸層 */
+  color: #fff;                   /* 白色文字 */
+  text-decoration:none;
+  border-radius:50px;
+  overflow:hidden;
+  transition:.3s;
+  
+}
+
+.btn span{
+  display:inline-block;
+  position:relative;
+  letter-spacing: 5px;
+  transition:.3s;
+}
+
+.btn span::after{
+  content:"→";
+  position:absolute;
+  right:-20px;
+  opacity:0;
+  transition:.3s;
+}
+
+.btn:hover{
+  /* background:#db4f11;
+  color:#ECEBE7; */
+  transform: translateY(-3px);   /* 滑鼠移上去微微浮起 */
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3); /* 陰影加深 */
+  background: linear-gradient(90deg, #ff7a33, #e55b20); /* 漸層變化 */
+}
+
+.btn:hover span{
+  padding-right:20px;
+}
+
+.btn:hover span::after{
+  opacity:1;
+  right:0;
+}
+
+/* ====== Scroll 動畫 ====== */
+.fade-in{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all 1s ease;
+}
+
+.fade-in.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ====== RWD ====== */
+@media(max-width:1024px){
+    .book-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+
+@media (max-width:900px){
+
+    .category-wrapper{
+        grid-template-columns:1fr;
+        row-gap: 50px;
+
+    }
+
+    .category-block.left{
+        grid-template-columns:1fr;
+    }
+
+    .category-wrapper::after {
+        display: none; /* 手機與平板隱藏 */
+    }
+
+    .category-card {
+        width: 100%; /* 單欄 */
+        height: 250px; /* 再縮小 */
+    }
+
+    .category-card img {
+        height: 70%;
+    }
+  
+    .book-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:30px 20px;
+    }
+
+    .book-title{
+    margin-top:14px;
+    font-size:14px;
+    font-weight: 600;  
+    }
+
+    .book-intro{
+    margin-top:5px;
+    font-size:14px;
+    font-weight: 700; 
+    }
+
+    .color-tag {
+    font-size: 16px;
+    }
+
+}
+
+@media(max-width:768px){
+    .section{
+    padding:50px 6%;
+    }
+
+    .top{
+    padding:50px 6%;
+    }
+
+    .section-title{
+    font-size:28px;
+    margin-bottom:40px;
+    padding: 20px 15px 10px 30px;
+    }
+
+    .expert {
+        flex-direction: column;  /* 左右改上下排列 */
+        padding: 30px;           /* 內距縮小 */
+        gap: 20px;               /* 子元素間距縮小 */
+        width: 100%;             /* 撐滿父容器 */
+        max-width: 100%;
+        box-sizing: border-box;  /* 包含 padding */
+        border-radius: 100px 100px 15px 15px;
+    }
+
+    .expert::before {
+        border-radius: 100px 100px 15px 15px;
+    }
+
+    .expert::after {
+        border-radius: 100px 100px 15px 15px;
+}
+
+    .expert-left {
+        min-width: auto;         /* 解除最小寬度限制 */
+    }
+
+    .expert-left h3 {
+        font-size: 1rem;         /* 標題縮小 */
+    }
+
+    .expert img {
+        width: 150px;            /* 縮小圖片 */
+        height: 150px;
+    }
+
+    .expert-right h3 {
+        font-size: 1.25rem;         /* 標題縮小 */
+        text-align: center;
+    }
+
+    .expert-right p {
+        font-size: .9rem;        /* 文字縮小 */
+    }
+
+
+
+}
+
+
+</style>
+</head>
+
+
+<body>
+
+    
+    <!-- ====== 專家區 ====== -->    
+    <section class="top">
+        <div class="container">
+            <h2 class="section-top-title fade-right">
+                <span class="gradient-underline">專家來帶路</span> 
+            </h2>
+
+            <p class="top-subtitle fade-in">不論大人還是小孩都能找到屬於你的繪本</p>
+            
+            <div class="expert fade-in" >
+                <div class="expert-left">
+                    <img src="image/KittyLee.png" alt="專家照片">
+                    <h3 style="margin: 0 0 10px;">李貞慧 Chenhui Lee</h3>
+                </div>
+
+                <div class="expert-right">
+                    <h3>英語繪本教學推廣講師</h3>
+                    <p>
+                        國立台灣大學外國語文學系碩士，曾任高雄市立後勁國中英語教師，既是專業的親職作家和繪本文字創作者，也是一名重度繪本愛好者。
+                    </p>
+                    <p>
+                        長年走在「用繪本翻轉英語教學」及「推廣大人閱讀繪本」的路上，目前已有四百多場與「英文繪本」等相關場次的演講經驗，另譯有童書數十本，並出版有《親子大手拉小手，跟著繪本快樂學英文》、《繪本裡的千言萬語：30個故事，30封給孩子的成長情書》、《當孩子的伯樂：從英文繪本吸收教養正能量》等多本著作。
+                    </p>
+
+                </div>
+                    
+            </div>
+
+        
+    </section>
+  
+    
+    <!-- ===== 暖心推薦分類 ===== -->
+    <section class="section">
+    <div class="container">
+        <div class="container-box">
+            <h2 class="section-title fade-in">貞慧老師暖心推薦</h2>
+                
+            <div class="category-wrapper">
+        
+            <!-- 左邊：讀本專區 -->
+            <div class="category-block left fade-left">
+                <div class="category-title">讀本專區</div>
+        
+                <a href="https://www.cavesbooks.com.tw/zh/BookFairs/4125" target="_blank" class="category-card">
+                <img src="image/child-books.png" alt="兒童讀本">
+                <div class="category-name">兒童讀本<span class="arrow"></span></div>
+                
+                </a>
+        
+                <a href="https://www.cavesbooks.com.tw/zh/BookFairs/4125" target="_blank" class="category-card">
+                <img src="image/teen-books.png" alt="青少年讀本">
+                <div class="category-name">青少年讀本</div>
+                </a>
+            </div>
+        
+            <!-- 右邊：繪本專區 -->
+            <div class="category-block right fade-right">
+                <div class="category-title">繪本專區</div>
+        
+                <a href="https://www.cavesbooks.com.tw/zh/BookFairs/4125" target="_blank" class="category-card">
+                <img src="image/picture-books.png" alt="十大主題繪本">
+                <div class="category-name">十大主題繪本</div>
+                </a>
+            </div>
+        
+            </div>
+
+        </div>
+    </div>
+    </section>
+
+
+    <!-- ====== 推薦兒童讀本 ====== -->
+    <section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">推薦・兒童讀本</h2>
+
+        <div class="book-grid">
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20231101164831JVB/Goods/GDS20230515141224LO5" target="_blank">
+                <div class="book-card">
+                    <img src="image/9786267231401.jpg" alt="The Reading Lab 2: Hao to Celebrate New Year">
+                    <div class="book-title">The Reading Lab 2: Hao to Celebrate New Year</div>
+                    <div class="book-intro">在陌生的地方，迎接熟悉的新年</div>
+                    <div class="tag"># 跨文化學習</div>
+                </div>
+            </a>
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP2012121214013738W/Goods/GDS20191115144502GWC" target="_blank">
+                <div class="book-card">
+                    <img src="image/9789576068829.jpg" alt="The Thinking Train D: Paul Learns to Plan">
+                    <div class="book-title">The Thinking Train D: Paul Learns to Plan</div>
+                    <div class="book-intro">在讀書與玩樂之間，呈現孩子熟悉的學習日常</div>
+                    <div class="tag"># 結合思考練習的英文分級讀本</div>
+                </div>
+            </a>
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP201212121401370F7/Goods/GDS201808061423326E5" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780194021456.jpg" alt="Oxford Read and Discover Pack 1: Trees">
+                    <div class="book-title">Oxford Read and Discover Pack 1: Trees</div>
+                    <div class="book-intro">從認識樹木，開啟自然探索的第一步</div>
+                    <div class="tag"># 自然科學英文</div>
+                </div>
+            </a>    
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20170920115459FNU/Goods/GDS20250206181012EOO" target="_blank">
+                <div class="book-card">
+                    <img src="image/9789815304374.jpg" alt="Feel the World 3: Noah and the Missing Tulips">
+                    <div class="book-title">Feel the World 3: Noah and the Missing Tulips</div>
+                    <div class="book-intro">用自己的方式發光，也是一種幫忙</div>
+                    <div class="tag"># SEL學習</div>
+                </div>
+            </a>   
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP202310311718481R8/Goods/GDS20230426211126OT6" target="_blank">
+                <div class="book-card">
+                    <img src="image/9788853631411.jpg" alt="ELi Young Readers Pack 2 (New edition) : The Giant Rumbledumble">
+                    <div class="book-title">ELi Young Readers Pack 2 (New edition) : The Giant Rumbledumble</div>
+                    <div class="book-intro">用經典故事，談分享與同理</div>
+                    <div class="tag"># 分享與善良</div>
+                </div>
+            </a>  
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP201212121401370F7/Goods/GDS20250926020503HS5" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780241587607.jpg" alt="Ladybird Readers Beginner: There Are Ten">
+                    <div class="book-title">Ladybird Readers Beginner: There Are Ten</div>
+                    <div class="book-intro">用數數與動物，開口說出第一句英文</div>
+                    <div class="tag"># 英文啟蒙讀本</div>
+                </div>
+            </a> 
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP202311011647403CF/Goods/GDS20250212132905WNN" target="_blank">
+                <div class="book-card">
+                    <img src="image/9781426338304.jpg" alt="National Geographic Kids Readers 1: Hedgehogs">
+                    <div class="book-title">National Geographic Kids Readers 1: Hedgehogs</div>
+                    <div class="book-intro">用照片與簡易英文，認識刺蝟的世界</div>
+                    <div class="tag"># 動物主題英文分級讀本</div>
+                </div>
+            </a> 
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP2025021114122824E/Goods/GDS20200406132218A47" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780062432780.jpg" alt="I Can Read 2: Jane Goodall: A Champion of Chimpanzees">
+                    <div class="book-title">I Can Read 2: Jane Goodall: A Champion of Chimpanzees</div>
+                    <div class="book-intro">用一顆溫柔的心，改變世界看待動物的方式</div>
+                    <div class="tag"># 人物傳記</div>
+                </div>
+            </a> 
+            
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP202310311718481R8/Goods/GDS20210816163229QV0" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780241493090.jpg" alt="Penguin Readers 2: Climate Rebels">
+                    <div class="book-title">Penguin Readers 2: Climate Rebels</div>
+                    <div class="book-intro">走近那些不被看見的氣候行動者</div>
+                    <div class="tag"># 氣候行動</div>
+                </div>
+            </a> 
+            
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP202311011647403CF/Goods/GDS20250726103639P6A" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780593706503.jpg" alt="Magic Tree House 39: Windy Night with Wild Horses">
+                    <div class="book-title">Magic Tree House 39: Windy Night with Wild Horses</div>
+                    <div class="book-intro">在風起的夜晚，跟著冒險學會守護</div>
+                    <div class="tag"># 章節書入門</div>
+                </div>
+            </a> 
+        
+        </div>
+    </div>
+    </section>
+
+
+    <!-- ====== 推薦青少年讀本 ====== -->
+    <section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">推薦・青少年讀本</h2>
+        
+        <div class="book-grid">
+        
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20121212140139J19/Goods/GDS20221004220813W58" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780241542606.jpg" alt="Penguin Readers 7: Artificial Intelligence">
+                    <div class="book-title">Penguin Readers 7: Artificial Intelligence</div>
+                    <div class="book-intro">理解人工智慧，從概念到影響的一本入門讀本</div>
+                    <div class="tag"># 科技與社會</div>
+                </div>
+            </a>
+        
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20121212140139J19/Goods/GDS20180906180007XBR" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780194237895.jpg" alt="Bookworms Library 2: The Prince and the Pauper">
+                    <div class="book-title">Bookworms Library 2: The Prince and the Pauper</div>
+                    <div class="book-intro">如果身分被對調，你還會是你嗎？</div>
+                    <div class="tag"># 經典改寫</div>
+                </div>
+            </a>
+        
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20121212140139J19/Goods/GDS20230314200116DDH" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780194607803.jpg" alt="Dominoes (New Edition) Pack 2: The Time Machine">
+                    <div class="book-title">Dominoes (New Edition) Pack 2: The Time Machine</div>
+                    <div class="book-intro">穿越未來的第一本經典科幻</div>
+                    <div class="tag"># 經典科幻改寫</div>
+                </div>
+            </a>
+        
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20121212140139J19/Goods/GDS202109080957083GF" target="_blank">
+                <div class="book-card">
+                    <img src="image/9788853632166.jpg" alt="ELi Teen Readers Pack 3: The Call of the Wild">
+                    <div class="book-title">ELi Teen Readers Pack 3: The Call of the Wild</div>
+                    <div class="book-intro">從溫暖家園，走向荒野的試煉</div>
+                    <div class="tag"># 經典文學改寫</div>
+                </div>
+            </a>
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP201212121401370F7/Goods/GDS20131110023649ONP" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780194645577.jpg" alt="Oxford Read and Discover 6: Food Around the World">
+                    <div class="book-title">Oxford Read and Discover 6: Food Around the World</div>
+                    <div class="book-intro">從食物出發，認識世界的第一步</div>
+                    <div class="tag"># 世界飲食文化</div>
+                </div>
+            </a>
+        
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP202310311718481R8/Goods/GDS2019122315204341B" target="_blank">
+                <div class="book-card">
+                    <img src="image/9789576068850.jpg" alt="Caves Select: The Wonderful Wizard of Oz">
+                    <div class="book-title">Caves Select: The Wonderful Wizard of Oz</div>
+                    <div class="book-intro">回家的路，從相信自己開始</div>
+                    <div class="tag"># 經典兒童文學</div>
+                </div>
+            </a>
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20220214172144DP5/Goods/GDS202508270749074Q0" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780063467910.jpg" alt="The First State of Being">
+                    <div class="book-title">The First State of Being</div>
+                    <div class="book-intro">如果未來被提前知道</div>
+                    <div class="tag"># 成長與選擇</div>
+                </div>
+            </a>
+        
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20220214172144DP5/Goods/GDS20250515095455BBF" target="_blank">
+                <div class="book-card">
+                    <img src="image/9781524764234.jpg" alt="The Eyes and the Impossible">
+                    <div class="book-title">The Eyes and the Impossible</div>
+                    <div class="book-intro">用不同的眼睛，走進同一個世界</div>
+                    <div class="tag"># 一看便入迷的得獎小說</div>
+                </div>
+            </a>
+
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20220214172154AZL/Goods/GDS20250726103428RO1" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780593650769.jpg" alt="The Wrong Way Home">
+                    <div class="book-title">The Wrong Way Home</div>
+                    <div class="book-intro">離開以後，才學會思考</div>
+                    <div class="tag"># 自我覺醒</div>
+                </div>
+            </a>
+        
+            <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20220214172154AZL/Goods/GDS20250726103123MCS" target="_blank">
+                <div class="book-card">
+                    <img src="image/9780593323427.jpg" alt="Across So Many Seas">
+                    <div class="book-title">Across So Many Seas</div>
+                    <div class="book-intro">跨越海洋，尋找歸屬的聲音</div>
+                    <div class="tag"># 移民文學</div>
+                </div>
+            </a>
+        </div>
+    </div>
+    </section>
+
+
+    <!-- ====== 推薦繪本 TOP10 ====== -->
+    <section class="section fade-in">
+    <div class="container">
+        <h2 class="section-title">推薦・繪本 TOP 10</h2>
+
+        <div class="book-grid">
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20231031155041R1K/Goods/GDS201703101257023WF" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag1">孩子的第一本繪本</div>
+                <img src="image/9781419723247.jpg" alt="Today I Feel . . .: An Alphabet of Feelings">
+                <div class="book-title title-tag1">Today I Feel . . .: An Alphabet of Feelings</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20200106180116L1N/Goods/GDS20131109215505FYP" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag2">讀出素養力</div>
+                <img src="image/9781596433977.jpg" alt="Green">
+                <div class="book-title title-tag2">Green</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP2023110116413469Z/Goods/GDS20131110050512LCG" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag3">青少年必讀</div>
+                <img src="image/9780064430678.jpg" alt="William's Doll">
+                <div class="book-title title-tag3">William's Doll</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20231031155041R1K/Goods/GDS201703101257023WF" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag4">親子共讀首選</div>
+                <img src="image/9780140505399.jpg" alt="Miss Rumphius">
+                <div class="book-title title-tag4">Miss Rumphius</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20200106180745P4S/Goods/GDS20170223095743MZY" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag5">打造英語文法力</div>
+                <img src="image/9781406338539.jpg" alt="I Want My Hat Back">
+                <div class="book-title title-tag5">I Want My Hat Back</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP2023110116413469Z/Goods/GDS20131110011332PUV" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag6">大人的暖心療癒繪本</div>
+                <img src="image/9780679808374.jpg" alt="Piggybook">
+                <div class="book-title title-tag6">Piggybook</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20231031155041R1K/Goods/GDS201703101257023WF" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag7">給孩子滿滿正能量</div>
+                <img src="image/9781406382938.jpg" alt="The Day War Came">
+                <div class="book-title title-tag7">The Day War Came</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20250909095208B7D/Goods/GDS20200305101552UI9" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag8">陪孩子成長</div>
+                <img src="image/9780062914989.jpg" alt="The Bad Seed">
+                <div class="book-title title-tag8">The Bad Seed</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20200623104948K4K/Goods/GDS20210324095730E8O" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag9">學習自我認同</div>
+                <img src="image/9780241407929.jpg" alt="Mabel and the Mountain">
+                <div class="book-title title-tag9">Mabel and the Mountain</div>
+            </div>
+        </a>
+
+        <a href="https://www.cavesbooks.com.tw/zh/Shop/WSP20200106180116L1N/Goods/GDS20131109232033P6F" target="_blank">
+            <div class="book-card">
+                <div class="color-tag color-tag10">繪本教生活</div>
+                <img src="image/9780142408476.jpg" alt="Slowly, Slowly, Slowly, Said the Sloth">
+                <div class="book-title title-tag10">"Slowly, Slowly, Slowly, " Said the Sloth</div>
+            </div>
+        </a>
+        </div>
+    </div>
+
+    <div>
+        <a href="https://www.cavesbooks.com.tw/zh/BookFairs/4125" class="btn"><span>點這看完整選書</span> </a>
+    </div>
+
+
+    </section>
+
+
+    <script>
+
+    /* Scroll Fade In */
+    const faders = document.querySelectorAll('.fade-in, .fade-left, .fade-right, .gradient-underline');
+
+    const appearOptions = {
+    threshold: 0.2
+    };
+
+    const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry=>{
+        if(!entry.isIntersecting){
+        return;
+        }else{
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+        }
+    });
+    }, appearOptions);
+
+    faders.forEach(fader=>{
+    appearOnScroll.observe(fader);
+    });
+
+    </script>
+    </div>
+</div>  
+</body>
+</html>
